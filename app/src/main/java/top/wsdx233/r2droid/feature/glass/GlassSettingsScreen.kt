@@ -59,10 +59,10 @@ fun GlassSettingsScreen() {
         item {
             GlassSurface {
                 Column(Modifier.padding(16.dp)) {
-                    GlassToggle("Glass enabled", cfg.globalEnabled) { GlassStore.update { it.copy(globalEnabled = it) } }
-                    GlassToggle("Lite mode (slower phones)", cfg.liteMode) { GlassStore.update { it.copy(liteMode = it) } }
-                    GlassToggle("Frost", cfg.frost) { GlassStore.update { it.copy(frost = it) } }
-                    Row(verticalArrangement = Alignment.CenterVertically) {
+                    GlassToggle("Glass enabled", cfg.globalEnabled) { checked -> GlassStore.update { c -> c.copy(globalEnabled = checked) } }
+                    GlassToggle("Lite mode (slower phones)", cfg.liteMode) { checked -> GlassStore.update { c -> c.copy(liteMode = checked) } }
+                    GlassToggle("Frost", cfg.frost) { checked -> GlassStore.update { c -> c.copy(frost = checked) } }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("Style: ${cfg.style.name}", Modifier.weight(1f))
                         Button(onClick = {
                             val next = when (cfg.style) { GlassStyle.LIQUID -> GlassStyle.BLUR; GlassStyle.BLUR -> GlassStyle.TRANSPARENT; GlassStyle.TRANSPARENT -> GlassStyle.LIQUID }

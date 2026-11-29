@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
@@ -19,6 +20,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -37,20 +39,27 @@ import androidx.compose.ui.unit.dp
  * AndroidLiquidGlass library Square itself credits. Until then, refraction is
  * approximated by the highlight + the blurred aurora behind the pane.
  */
-fun squircleShape(corner: Dp = 24.dp): Shape = GenericShape { size, _ ->
-    // Continuous-corner approximation: cubic beziers, not a plain arc.
-    val r = corner.toPx().coerceAtMost(minOf(size.width, size.height) / 2f)
-    val k = 0.55f * r
-    moveTo(r, 0f)
-    lineTo(size.width - r, 0f)
-    cubicTo(size.width - r + k, 0f, size.width, r - k, size.width, r)
-    lineTo(size.width, size.height - r)
-    cubicTo(size.width, size.height - r + k, size.width - r + k, size.height, size.width - r, size.height)
-    lineTo(r, size.height)
-    cubicTo(r - k, size.height, 0f, size.height - r + k, 0f, size.height - r)
-    lineTo(0f, r)
-    cubicTo(0f, r - k, r - k, 0f, r, 0f)
-    close()
+@Composable
+fun squircleShape(corner: Dp = 24.dp): Shape {
+    // GenericShape's path lambda is not a Density scope, so resolve dp -> px here.
+    val cornerPx = with(LocalDensity.current) { corner.toPx() }
+    return remember(cornerPx) {
+        GenericShape { size, _ ->
+            // Continuous-corner approximation: cubic beziers, not a plain arc.
+            val r = cornerPx.coerceAtMost(minOf(size.width, size.height) / 2f)
+            val k = 0.55f * r
+            moveTo(r, 0f)
+            lineTo(size.width - r, 0f)
+            cubicTo(size.width - r + k, 0f, size.width, r - k, size.width, r)
+            lineTo(size.width, size.height - r)
+            cubicTo(size.width, size.height - r + k, size.width - r + k, size.height, size.width - r, size.height)
+            lineTo(r, size.height)
+            cubicTo(r - k, size.height, 0f, size.height - r + k, 0f, size.height - r)
+            lineTo(0f, r)
+            cubicTo(0f, r - k, r - k, 0f, r, 0f)
+            close()
+        }
+    }
 }
 
 @Composable
