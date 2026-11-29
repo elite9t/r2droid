@@ -546,7 +546,8 @@ class SettingsViewModel : ViewModel() {
 fun SettingsScreen(
     viewModel: SettingsViewModel = viewModel(),
     onBackClick: () -> Unit,
-    onStartTutorial: () -> Unit = {}
+    onStartTutorial: () -> Unit = {},
+    onNavigateToGlass: () -> Unit = {}
 ) {
     val r2rcContent by viewModel.r2rcContent.collectAsState()
     val fontPath by viewModel.fontPath.collectAsState()
@@ -772,6 +773,15 @@ fun SettingsScreen(
                     subtitle = stringResource(R.string.settings_tutorial_desc),
                     icon = Icons.Default.PlayArrow,
                     onClick = onStartTutorial
+                )
+            }
+
+            item {
+                SettingsItem(
+                    title = "Glass",
+                    subtitle = "Liquid Glass: blur, lens, tint",
+                    icon = Icons.Default.Settings,
+                    onClick = onNavigateToGlass
                 )
             }
 

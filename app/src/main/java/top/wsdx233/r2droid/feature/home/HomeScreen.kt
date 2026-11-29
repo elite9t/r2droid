@@ -35,8 +35,6 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -68,6 +66,7 @@ import top.wsdx233.r2droid.core.data.model.SavedProject
 import top.wsdx233.r2droid.core.ui.adaptive.LocalWindowWidthClass
 import top.wsdx233.r2droid.core.ui.adaptive.WindowWidthClass
 import top.wsdx233.r2droid.util.R2PipeManager
+import top.wsdx233.r2droid.ui.glass.GlassCard
 
 @Composable
 fun HomeScreen(
@@ -481,16 +480,9 @@ fun SavedProjectCard(
     val formattedLastModified = remember(project.lastModified) { project.getFormattedLastModified() }
     val canInteract = interactionEnabled && !isRestoring
     
-    Card(
+    GlassCard(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = if (isBinaryAccessible) 
-                MaterialTheme.colorScheme.surface 
-            else 
-                MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.3f)
-        )
     ) {
         Row(
             modifier = Modifier
@@ -609,13 +601,11 @@ fun HomeActionButton(
     iconContainerColor: Color = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f),
     iconColor: Color = MaterialTheme.colorScheme.primary
 ) {
-    Card(
+    GlassCard(
         onClick = onClick,
         enabled = enabled && !isLoading,
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-        colors = CardDefaults.cardColors(containerColor = containerColor)
     ) {
         Column(
             modifier = Modifier

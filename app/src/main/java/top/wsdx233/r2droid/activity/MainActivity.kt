@@ -64,6 +64,7 @@ class MainActivity : ComponentActivity() {
 
         // Initialize SettingsManager
         SettingsManager.initialize(applicationContext)
+        top.wsdx233.r2droid.ui.glass.GlassStore.initialize(applicationContext)
         top.wsdx233.r2droid.feature.ai.data.AiSettingsManager.initialize(
             applicationContext,
             loadSessionsImmediately = false
@@ -168,7 +169,8 @@ enum class AppScreen {
     R2Frida,
     R2Flutter,
     PluginManager,
-    ProotSetup
+    ProotSetup,
+    Glass
 }
 
 @Composable
@@ -367,6 +369,7 @@ fun MainAppNavigation(
             }
             SettingsScreen(
                 onBackClick = { currentScreen = AppScreen.Home },
+                onNavigateToGlass = { currentScreen = AppScreen.Glass },
                 onStartTutorial = {
                     val appContext = context.applicationContext
                     navScope.launch {
@@ -389,6 +392,12 @@ fun MainAppNavigation(
                     }
                 }
             )
+        }
+        AppScreen.Glass -> {
+            BackHandler {
+                currentScreen = AppScreen.Settings
+            }
+            top.wsdx233.r2droid.feature.glass.GlassSettingsScreen()
         }
         AppScreen.Features -> {
             BackHandler {

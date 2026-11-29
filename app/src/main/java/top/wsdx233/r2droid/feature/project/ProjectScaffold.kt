@@ -2462,7 +2462,7 @@ private fun ProjectBottomBar(
                         if (dragAmount < -40) onSwipeUpCommand()
                     }
                 },
-                containerColor = MaterialTheme.colorScheme.surfaceContainer
+                containerColor = androidx.compose.ui.graphics.Color.Transparent
             ) {
                 MainCategory.entries
                     .filter { it != MainCategory.R2Frida || isR2Frida }
